@@ -800,3 +800,7 @@ AI가 생성한 코드를 그대로 수용하지 않고 다음 사항을 기록�
 ## 현재 통합 검증 및 배포 준비
 
 7단계에서 Vitest/Testing Library 가상 DOM 통합 테스트와 `npm run check`, 빌드 파일 검사를 추가했다. GitHub Actions 워크플로는 제거했으며 로컬에서 검증을 직접 실행한다. Vercel SPA rewrite와 Node 22 설정을 제공한다. 실제 브라우저 확인 및 외부 배포 결과는 TEST_REPORT.md와 DEPLOYMENT.md를 참고한다. 외부 배포는 사용자가 직접 진행한다.
+
+## 반응형 화면 구조
+
+모바일 공통 구조를 유지하면서 768px 태블릿, 1024px 데스크톱 메뉴, 1280px 보조 열, 1600px 관리 카드 3열을 적용했다. 실제 화면별 기준·자산·검증 범위는 [RESPONSIVE_DESIGN.md](./RESPONSIVE_DESIGN.md)를 참고한다.
