@@ -1,11 +1,25 @@
 import { validateReferences, validateResource } from './dataValidation.js'
 import { StorageError } from './storageRepository.js'
+import { emptyOnboarding } from './onboardingRepository.js'
 
 const resources = ['spaces', 'items', 'histories', 'onboarding']
 const onboardingJournalKey = 'homeguide:pending-onboarding'
 const dataJournalKey = 'homeguide:pending-data'
 
+function validateRecoverySnapshot(before) {
+  const data = Object.fromEntries(resources.map(resource => {
+    const raw = before[resource]
+    if (raw !== null && typeof raw !== 'string') throw new Error('Invalid recovery snapshot')
+    const value = raw === null ? (resource === 'onboarding' ? emptyOnboarding : []) : JSON.parse(raw)
+    if (!validateResource(resource, value)) throw new Error('Invalid recovery resource')
+    return [resource, value]
+  }))
+  if (!validateReferences(data)) throw new Error('Invalid recovery references')
+}
+
 function restore(storage, before, journalKey) {
+  // 모든 원본을 먼저 검사합니다. 검사가 끝나기 전에는 쓰기·삭제하지 않습니다.
+  validateRecoverySnapshot(before)
   for (const resource of resources) {
     const raw = before[resource]
     if (raw === null) storage.removeItem(`homeguide:${resource}`)
@@ -54,6 +68,7 @@ export function saveDataSnapshot(data, getStorage = () => globalThis.localStorag
     recoverPendingTransactions(getStorage)
     const serialized = Object.fromEntries(resources.map(resource => [resource, JSON.stringify(data[resource])]))
     before = Object.fromEntries(resources.map(resource => [resource, storage.getItem(`homeguide:${resource}`)]))
+    validateRecoverySnapshot(before)
     storage.setItem(journalKey, JSON.stringify({ version: 1, before }))
     journalWritten = true
     for (const resource of resources) storage.setItem(`homeguide:${resource}`, serialized[resource])
