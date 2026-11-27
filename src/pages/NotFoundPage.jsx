@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 export default function NotFoundPage() {
-  return <section className="flex flex-col gap-4">
+  return <section className="empty-page flex flex-col gap-4">
     <p className="text-caption text-primary">자취방 설명서</p>
     <h1 className="font-heading text-title font-bold">페이지를 찾을 수 없어요</h1>
     <p className="text-body text-muted">주소가 잘못되었거나 사용할 수 없는 페이지예요.</p>

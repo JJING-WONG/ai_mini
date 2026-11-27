@@ -111,6 +111,7 @@ function OnboardingWizard({ preview, initial, warning }) {
   if (wizard.step === 'cycles') bottomAction = <div className="w-full"><p className="mb-2 text-center text-[11.5px] text-subtle">총 {selectedItems.length}개 항목 · 주기와 관리일은 선택 입력이에요</p><Button type="submit" form="onboarding-cycles">설정 완료<OnboardingIcon name="complete" /></Button></div>
 
   return <AppLayout scrollKey={`${wizard.step}-${wizard.spaceIndex}`} bottomAction={bottomAction}>
+    <div className={`onboarding-content ${wizard.step === 'welcome' ? 'onboarding-welcome-page' : ''}`}>
     {notice && <p role="alert" className="mb-4 rounded-card bg-soft p-4 text-body text-danger">{notice}</p>}
     {draftError && <div role="alert" className="mb-4 rounded-card bg-soft p-4 text-body text-danger"><p>진행 내용을 저장하지 못했어요. 새로고침하면 최신 입력이 사라질 수 있어요.</p><Button variant="secondary" onClick={() => persist(wizardRef.current)}>진행 내용 다시 저장</Button></div>}
     {wizard.step === 'welcome' ? <OnboardingWelcome onStart={() => setWizard(current => ({ ...current, step: 'spaces' }))} /> : <>
@@ -119,5 +120,6 @@ function OnboardingWizard({ preview, initial, warning }) {
       {wizard.step === 'items' && <OnboardingItemsStep key={currentSpace.id} space={currentSpace} selectedItems={selectedItems} customItems={wizard.customItems} onToggle={toggleItem} onAdd={addItem} />}
       {wizard.step === 'cycles' && <form ref={formRef} id="onboarding-cycles" noValidate onSubmit={finish}><OnboardingCycleStep spaces={selectedSpaces} items={selectedItems} onUpdate={updateItem} errors={errors} /></form>}
     </>}
+    </div>
   </AppLayout>
 }

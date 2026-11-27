@@ -11,7 +11,7 @@ export default function OnboardingItemsStep({ space, selectedItems, customItems,
     <h1 className="mt-3 font-heading text-2xl leading-[33px] font-bold tracking-[-0.6px]">{space.name}에서<br />이런 관리를 챙겨요</h1>
     <p className="mt-2.5 text-body leading-[21.125px] text-muted">평소엔 잘 모르고 지나치는 항목들이에요.<br />지금 관리할 수 있는 것만 골라 주세요.</p>
     <aside className="mt-4 flex items-start gap-2.5 rounded-card bg-info-soft px-3.5 py-3 text-caption leading-[19.5px] text-info-ink"><OnboardingIcon name="info" /><p><strong>권장 주기</strong>는 참고값이에요. 다음 단계에서 내 생활에 맞게 바꿀 수 있어요.</p></aside>
-    <div className="mt-4 flex flex-col gap-2.5">
+    <div className="onboarding-item-grid mt-4 flex flex-col gap-2.5">
       {choices.map(item => {
         const selected = selectedItems.some(selection => selection.templateId === item.id || selection.key === item.key)
         return <article key={item.key || item.id} className={`rounded-card border-2 p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${selected ? 'border-primary bg-soft' : 'border-divider bg-canvas'}`}>

@@ -50,7 +50,7 @@ export default function OnboardingCycleStep({ spaces, items, onUpdate, errors = 
       const spaceItems = items.filter(item => item.spaceId === space.id)
       if (!spaceItems.length) return null
       const icon = space.id === 'kitchen' ? 'kitchenSmall' : space.id === 'bathroom' ? 'cycleBathroom' : null
-      return <section key={space.id} aria-labelledby={`cycle-space-${space.id}`}><h2 id={`cycle-space-${space.id}`} className="mb-2 flex items-center gap-1.5 text-[12.5px] font-bold text-muted">{icon && <OnboardingIcon name={icon} />}{space.name}<span className="text-[11px] font-normal text-subtle">{spaceItems.length}개</span></h2><div className="flex flex-col gap-3">{spaceItems.map(item => <CycleCard key={item.key} item={item} error={errors[item.key]} spaceName={space.name} onUpdate={patch => onUpdate(item.key, patch)} />)}</div></section>
+      return <section key={space.id} aria-labelledby={`cycle-space-${space.id}`}><h2 id={`cycle-space-${space.id}`} className="mb-2 flex items-center gap-1.5 text-[12.5px] font-bold text-muted">{icon && <OnboardingIcon name={icon} />}{space.name}<span className="text-[11px] font-normal text-subtle">{spaceItems.length}개</span></h2><div className="cycle-card-grid flex flex-col gap-3">{spaceItems.map(item => <CycleCard key={item.key} item={item} error={errors[item.key]} spaceName={space.name} onUpdate={patch => onUpdate(item.key, patch)} />)}</div></section>
     })}</div>
   </section>
 }

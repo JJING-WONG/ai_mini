@@ -69,15 +69,15 @@ export default function AppDataProvider({ children }) {
   function updateHistory(historyId, values) { return commit(current => updateStoredHistory(current, historyId, values)) }
   function deleteHistory(historyId) { return commit(current => deleteStoredHistory(current, historyId)) }
 
-  if (isLoading) return <p role="status" className="p-5 text-body text-muted">저장된 데이터를 불러오고 있어요…</p>
-  if (loadError) return <section className="mx-auto flex max-w-[375px] flex-col gap-4 p-5">
+  if (isLoading) return <p role="status" className="loading-page p-5 text-body text-muted">저장된 데이터를 불러오고 있어요…</p>
+  if (loadError) return <section className="load-error-page mx-auto flex max-w-[375px] flex-col gap-4 p-5">
     <h1 className="font-heading text-title font-bold">데이터를 불러오지 못했어요</h1>
     <p role="alert" className="text-body text-danger">{loadError}</p>
     <p className="text-body text-muted">브라우저 저장소 접근이나 저장 데이터 형식을 확인한 뒤 다시 시도해 주세요.</p>
     <Button onClick={reload}>다시 불러오기</Button>
   </section>
   return <AppDataContext.Provider value={{ ...data, today, isLoading, saveError, saveResource, completeOnboarding, addItem, updateItem, deleteItem, addHistory, updateHistory, deleteHistory, reload }}>
-    {saveError && <div role="alert" className="fixed top-3 left-1/2 z-50 flex w-[calc(100vw-40px)] max-w-[335px] -translate-x-1/2 items-start gap-3 rounded-card border border-line bg-soft p-4 text-body text-danger shadow-lg">
+    {saveError && <div role="alert" className="app-toast fixed top-3 left-1/2 z-50 flex w-[calc(100vw-40px)] max-w-[335px] -translate-x-1/2 items-start gap-3 rounded-card border border-line bg-soft p-4 text-body text-danger shadow-lg">
       <p className="flex-1">{saveError}</p><button type="button" className="shrink-0 underline" onClick={() => setSaveError('')}>닫기</button>
     </div>}
     {children}

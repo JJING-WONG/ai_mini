@@ -10,9 +10,11 @@ const tabs = [
   { to: '/history', label: '히스토리', icon: historyIcon, width: 17.5, height: 17.5 },
 ]
 
-export default function BottomNavigation() {
+export default function BottomNavigation({ mobileVisible = true }) {
   return (
-    <nav aria-label="주요 메뉴" className="shrink-0 border-t border-divider bg-canvas/95 px-3 pt-px pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
+    <nav aria-label="주요 메뉴" data-mobile-visible={mobileVisible} className="app-navigation shrink-0 border-t border-divider bg-canvas/95 px-3 pt-px pb-[env(safe-area-inset-bottom)] backdrop-blur-sm">
+      <div className="desktop-brand"><span aria-hidden="true">집</span><p>자취방 설명서</p></div>
+      <p className="navigation-caption">우리 집 관리</p>
       <ul className="grid grid-cols-3 py-1.5">
         {tabs.map(({ to, label, icon, width, height, end }) => (
           <li key={to}>
@@ -23,6 +25,7 @@ export default function BottomNavigation() {
           </li>
         ))}
       </ul>
+      <p className="navigation-footnote">작은 기록이 쌓여<br />더 편안한 우리 집으로</p>
     </nav>
   )
 }

@@ -65,8 +65,8 @@ export default function RecordForm({ item, initial, record, editing = false, pre
     else { submitting.current = false; setOperationError(result.error) }
   }
 
-  return <div className="flex flex-col gap-4">
-    <section aria-labelledby="record-item-title" className="rounded-3xl border border-divider p-5">
+  return <div className="record-page flex flex-col gap-4">
+    <section aria-labelledby="record-item-title" className="record-overview rounded-3xl border border-divider p-5">
       <p className="flex items-center gap-2 text-caption text-subtle">
         {item.spaceName === '주방' && <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-lg bg-[#f8eddd]"><img src={spaceIcon} alt="" className="[transform:scaleY(-1)]" /></span>}
         {item.spaceName}
@@ -85,12 +85,12 @@ export default function RecordForm({ item, initial, record, editing = false, pre
     </section>
 
     <FormFeedback errors={errors} failed={failed} simulated={isPreview} message={saveMessage} formId="record-form-preview" onDismiss={() => { setFailed(false); formRef.current.elements.namedItem('managedAt').focus() }} />
-    <form ref={formRef} id="record-form-preview" noValidate onSubmit={submit} className="flex flex-col gap-4 rounded-3xl border border-divider p-4">
+    <form ref={formRef} id="record-form-preview" noValidate onSubmit={submit} className="record-fields flex flex-col gap-4 rounded-3xl border border-divider p-4">
       <RecordDateField error={errors.managedAt} value={values.managedAt} onChange={event => update('managedAt', event.target.value)} />
       <TextField error={errors.productUsed} name="productUsed" label="사용 제품 · 부품 (선택)" placeholder="사용한 제품이나 부품을 적어주세요" hint={editing ? undefined : '예: 통세척 세제, AA 건전지 4개'} value={values.productUsed} onChange={event => update('productUsed', event.target.value)} />
       <TextArea error={errors.memo} name="memo" label="메모 (선택)" placeholder="어떻게 관리했는지 간단히 남겨보세요" value={values.memo} onChange={event => update('memo', event.target.value)} />
     </form>
-    {editing && <button type="button" onClick={() => setDeleteOpen(true)} className="flex min-h-14 w-full items-center justify-center gap-1.5 rounded-card border border-[#fbc9c0] px-5 py-3.5 text-base font-semibold text-danger">
+    {editing && <button type="button" onClick={() => setDeleteOpen(true)} className="record-delete flex min-h-14 w-full items-center justify-center gap-1.5 rounded-card border border-[#fbc9c0] px-5 py-3.5 text-base font-semibold text-danger">
       <img src={deleteIcon} alt="" className="[transform:scaleY(-1)]" />기록 삭제
     </button>}
     {editing && <ConfirmDialog open={deleteOpen} title="이 기록을 삭제할까요?" subtitle={`${item.name} · ${record.managedAtLabel}`} confirmLabel="기록 삭제" onCancel={() => setDeleteOpen(false)} onConfirm={confirmDelete}>

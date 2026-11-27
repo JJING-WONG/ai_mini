@@ -39,7 +39,7 @@ function ItemsView({ scenario }) {
 
   if (!items.length) {
     return (
-      <section className="flex flex-col gap-4">
+      <section className="empty-page flex flex-col gap-4">
         <p className="text-caption text-primary">자취방 설명서</p>
         <h1 className="font-heading text-title font-bold">아직 관리 대상이 없어요</h1>
         <p className="text-body text-muted">공간을 고르고 관리할 항목을 추가해 보세요.</p>
@@ -50,7 +50,7 @@ function ItemsView({ scenario }) {
   }
 
   return (
-    <section>
+    <section className="items-page">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11.5px] font-medium text-subtle">우리 집 관리 목록</p>
@@ -62,7 +62,7 @@ function ItemsView({ scenario }) {
         </Link>
       </header>
 
-      <div aria-label="공간별 보기" className="-mx-5 mt-4 flex gap-1.5 overflow-x-auto px-5 pb-1">
+      <div aria-label="공간별 보기" className="space-filters -mx-5 mt-4 flex gap-1.5 overflow-x-auto px-5 pb-1">
         {[{ id: 'all', name: '전체' }, ...spaces].map(space => {
           const active = selectedSpace === space.id
           const count = space.id === 'all' ? items.length : items.filter(item => item.spaceId === space.id).length
@@ -78,7 +78,7 @@ function ItemsView({ scenario }) {
 
       <div className="mt-9 flex flex-col gap-6">
         {scenario === 'scheduled' || !scenario ? (
-          <div className="flex flex-col gap-4">
+          <div className="responsive-card-grid flex flex-col gap-4">
             {visibleItems.map(item => <ItemCard key={item.id} title={<Link to={`/items/${item.id}${scenario ? '?preview=scheduled' : ''}`} className="rounded-sm hover:underline">{item.name}</Link>} status={item.status} statusDetail={item.statusDetail || item.detail}
               action={<Link to={item.status === 'unset' ? `/items/${item.id}` : `/items/${item.id}/record${scenario ? '?preview=scheduled' : ''}`} className="text-label font-bold text-primary hover:underline">{item.status === 'unset' ? '상세 보기 →' : '관리 완료 기록하기 →'}</Link>}>
               {item.spaceName || defaultSpaces.find(space => space.id === item.spaceId)?.name} · {item.scheduleError || (item.nextDueDate || item.nextDateLabel ? `다음 관리일 ${item.nextManagedLabel || item.nextDateLabel}` : '관리 일정이 아직 없어요')}
@@ -93,13 +93,13 @@ function ItemsView({ scenario }) {
                 <h2 id={`space-${space.id}`} className="text-[12.5px] font-bold text-muted">{space.name}</h2>
                 <span className="text-[11px] text-nav-muted">{spaceItems.length}개</span>
               </div>
-              <div className="flex flex-col gap-2.5">{spaceItems.map(item => <ItemListCard key={item.id} item={item} />)}</div>
+              <div className="responsive-card-grid flex flex-col gap-2.5">{spaceItems.map(item => <ItemListCard key={item.id} item={item} />)}</div>
             </section>
           )
         })}
       </div>
 
-      <Link to="/items/new" className="mt-7 flex items-center justify-center gap-1.5 rounded-card border border-line bg-canvas px-[17px] py-px text-[15px] leading-[19.2px] font-semibold hover:bg-soft">
+      <Link to="/items/new" className="items-bottom-add mt-7 flex items-center justify-center gap-1.5 rounded-card border border-line bg-canvas px-[17px] py-px text-[15px] leading-[19.2px] font-semibold hover:bg-soft">
         <SourceIcon src={addDark} />관리 대상 추가
       </Link>
     </section>

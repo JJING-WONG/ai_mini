@@ -202,4 +202,29 @@ describe('화면·Context·Repository·라우터 통합', () => {
     expect(window.location.pathname).toBe('/items/item-test/record')
   })
 
+
+  test('상세·수정 화면의 공통 메뉴가 하위 경로를 활성 표시하고 페이지를 이동한다', async () => {
+    seed()
+    const user = userEvent.setup()
+    start('/items/item-test/edit')
+    const navigation = await screen.findByRole('navigation', { name: '주요 메뉴' })
+    const itemsLink = within(navigation).getByRole('link', { name: '관리 대상' })
+    expect(itemsLink.getAttribute('aria-current')).toBe('page')
+    expect(document.getElementById('item-form-preview')).toBeTruthy()
+    await user.click(within(navigation).getByRole('link', { name: '히스토리' }))
+    await waitFor(() => expect(window.location.pathname).toBe('/history'))
+    expect(within(screen.getByRole('navigation', { name: '주요 메뉴' })).getByRole('link', { name: '히스토리' }).getAttribute('aria-current')).toBe('page')
+    expect(stored('items')[0].name).toBe('통합 시험 항목')
+  })
+
+  test('온보딩에는 메인 메뉴 대신 서비스 안내가 있으며 내용 입력을 유지한다', async () => {
+    const user = userEvent.setup()
+    start()
+    await user.click(await screen.findByRole('button', { name: '시작하기' }))
+    expect(screen.queryByRole('navigation', { name: '주요 메뉴' })).toBeNull()
+    expect(screen.getByRole('complementary', { name: '서비스 소개' })).toBeTruthy()
+    await user.click(screen.getByRole('checkbox', { name: '주방' }))
+    expect(stored('onboarding').selectedSpaceIds).toEqual(['kitchen'])
+  })
+
 })

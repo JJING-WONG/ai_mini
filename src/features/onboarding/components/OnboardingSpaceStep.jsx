@@ -10,7 +10,7 @@ export default function OnboardingSpaceStep({ spaces, selectedIds, onToggle, onA
   return <section className="mt-7">
     <h1 className="font-heading text-2xl leading-[33px] font-bold tracking-[-0.6px]">우리 집에는<br />어떤 공간이 있나요?</h1>
     <p className="mt-2.5 text-body leading-[21.125px] text-muted">해당하는 공간을 모두 선택해 주세요.<br />선택한 공간에서 관리할 항목을 찾아드려요.</p>
-    <div className="mt-6 grid grid-cols-2 gap-2.5">
+    <div className="onboarding-space-grid mt-6 grid grid-cols-2 gap-2.5">
       {spaces.map(space => {
         const selected = selectedIds.includes(space.id)
         return <label key={space.id} className={`relative min-w-0 cursor-pointer rounded-card border-2 p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${selected ? 'border-primary bg-soft' : 'border-divider bg-canvas hover:border-line'}`}>

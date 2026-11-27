@@ -49,8 +49,8 @@ export default function ItemDetailPage() {
 
   const template = defaultItems.find(template => template.id === item.templateId)
   return (
-    <div className="flex flex-col gap-4">
-      <section aria-labelledby="item-detail-title" className="rounded-3xl border border-divider p-5">
+    <div className="item-detail-page flex flex-col gap-4">
+      <section aria-labelledby="item-detail-title" className="detail-panel rounded-3xl border border-divider p-5">
         <div className="flex items-center gap-2 text-caption text-subtle">
           {item.spaceName === '주방' && <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-lg bg-[#f8eddd]"><img src={kitchenIcon} alt="" className="[transform:scaleY(-1)]" /></span>}
           <span>{item.spaceName}</span>
@@ -72,7 +72,7 @@ export default function ItemDetailPage() {
         </div>}
       </section>
 
-      <section aria-labelledby="item-product-title" className="rounded-3xl border border-divider p-5">
+      <section aria-labelledby="item-product-title" className="detail-panel rounded-3xl border border-divider p-5">
         <h2 id="item-product-title" className="text-[12.5px] font-bold text-muted">제품 정보</h2>
         <dl className="mt-2.5">
           <InfoRow label="모델명" value={item.modelName || '입력되지 않음'} />
@@ -83,7 +83,7 @@ export default function ItemDetailPage() {
         {item.memo && <div className="mt-2 border-t border-divider pt-3"><h3 className="text-caption text-subtle">메모</h3><p className="mt-1 text-body whitespace-pre-line">{item.memo}</p></div>}
       </section>
 
-      {template ? <section aria-labelledby="item-guide-title" className="rounded-3xl border border-info-line bg-info-soft p-5 text-info-ink">
+      {template ? <section aria-labelledby="item-guide-title" className="detail-guide rounded-3xl border border-info-line bg-info-soft p-5 text-info-ink">
         <h2 id="item-guide-title" className="flex items-center gap-1.5 text-[12.5px] font-bold"><img src={infoIcon} alt="" className="[transform:scaleY(-1)]" />관리가 필요한 이유</h2>
         <p className="mt-2 text-[12.5px] leading-[20.313px]">{template.description}</p>
         <div className="mt-2.5 border-t border-info-line pt-2 text-[11px] leading-relaxed">
@@ -97,8 +97,8 @@ export default function ItemDetailPage() {
         이 항목과 연결된 관리 기록 {item.histories.length}건이 함께 삭제돼요. 삭제 후에는 되돌릴 수 없어요.
       </ConfirmDialog>
       <p role="alert" className="text-caption text-danger">{notice}</p>
-      <div className="mt-2"><ItemHistoryList histories={item.histories} /></div>
-      <div className="mt-2">
+      <div className="detail-history mt-2"><ItemHistoryList histories={item.histories} /></div>
+      <div className="detail-delete mt-2">
         <button type="button" onClick={() => setDeleteOpen(true)} className="flex min-h-12 w-full items-center justify-center gap-1.5 rounded-card border border-[#fbc9c0] px-[17px] py-1 text-[15px] font-semibold text-danger">
           <img src={deleteIcon} alt="" className="[transform:scaleY(-1)]" />관리 대상 삭제
         </button>

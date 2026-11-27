@@ -102,9 +102,9 @@ function ItemForm({ initial, itemId, editing, preview }) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="form-page item-form-page flex flex-col gap-4">
       <FormFeedback errors={errors} failed={failed} simulated={isPreview} message={saveMessage} formId="item-form-preview" onDismiss={() => { setFailed(false); formRef.current.elements.namedItem('name').focus() }} />
-      <form ref={formRef} id="item-form-preview" noValidate onSubmit={submit} className="flex flex-col gap-4 rounded-3xl border border-divider p-4">
+      <form ref={formRef} id="item-form-preview" noValidate onSubmit={submit} className="item-fields flex flex-col gap-4 rounded-3xl border border-divider p-4">
         <SelectField name="spaceId" error={errors.spaceId} label="소속 공간" required value={values.spaceId} onChange={event => selectSpace(event.target.value)}>
           <option value="" disabled>공간 선택</option>
           {spaces.map(space => <option key={space.id} value={space.id}>{space.name}</option>)}
@@ -132,8 +132,10 @@ function ItemForm({ initial, itemId, editing, preview }) {
           <p className="font-medium">{selectedTemplate.intervalSourceType === 'official' ? '공식 안내 기반' : selectedTemplate.intervalSourceType === 'suggested' ? '서비스 참고값' : '공통 권장 주기 없음'}</p>
           <p className="mt-1">{selectedTemplate.intervalNote}</p>
         </div>}
+        <div className="form-pair">
         <TextField label="모델명 (선택)" placeholder="예: LG 디오스 300L" value={values.modelName} onChange={event => update('modelName', event.target.value)} />
         <TextField label="규격 (선택)" placeholder="예: 필터 2개 / 30cm" value={values.specification} onChange={event => update('specification', event.target.value)} />
+        </div>
         <ItemImagePicker value={values.image ?? null} onChange={image => update('image', image)} onBusyChange={busy => { imageBusy.current = busy }} />
         <TextArea label="메모 (선택)" placeholder="청소 방법이나 주의할 점을 적어두세요." value={values.memo} onChange={event => update('memo', event.target.value)} />
       </form>

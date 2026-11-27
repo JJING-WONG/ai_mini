@@ -2,7 +2,7 @@ import OnboardingIcon from './OnboardingIcon.jsx'
 
 export default function OnboardingProgress({ step, spaceIndex, spaceCount, onBack }) {
   const active = ['spaces', 'items', 'cycles'].indexOf(step)
-  return <div>
+  return <div className="onboarding-progress">
     <div className="flex items-center justify-between">
       <button type="button" onClick={onBack} aria-label="이전 단계로" className="flex size-9 items-center justify-center rounded-full text-muted hover:bg-soft"><OnboardingIcon name="back" /></button>
       <p aria-live="polite" className="text-[11.5px] font-medium text-nav-muted">{step === 'items' ? `${spaceIndex + 1} / ${spaceCount} 공간` : `${active + 1} / 3 단계`}</p>
