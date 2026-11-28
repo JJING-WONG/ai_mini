@@ -77,6 +77,10 @@ function ItemsView({ scenario }) {
       </div>
 
       <div className="mt-9 flex flex-col gap-6">
+        {visibleItems.length === 0 && <section role="status" className="rounded-card bg-soft p-4 text-body text-muted">
+          <h2 className="font-semibold text-ink">이 공간에는 관리 대상이 없어요</h2>
+          <p className="mt-2">위의 공간 필터에서 다른 공간을 선택하거나 관리 대상을 추가해 주세요.</p>
+        </section>}
         {scenario === 'scheduled' || !scenario ? (
           <div className="responsive-card-grid flex flex-col gap-4">
             {visibleItems.map(item => <ItemCard key={item.id} title={<Link to={`/items/${item.id}${scenario ? '?preview=scheduled' : ''}`} className="rounded-sm hover:underline">{item.name}</Link>} status={item.status} statusDetail={item.statusDetail || item.detail}

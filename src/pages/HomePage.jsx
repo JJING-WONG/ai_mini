@@ -53,48 +53,31 @@ export default function HomePage() {
     )
   }
 
-  if (hasSchedule) {
-    return (
-      <section className="home-dashboard home-scheduled flex flex-col gap-4">
-        <p className="text-caption text-primary">자취방 설명서</p>
-        <h1 className="font-heading text-title font-bold">{items.some(item => ['overdue', 'today'].includes(item.status)) ? '오늘 챙길 관리가 있어요' : '다가오는 관리를 확인해요'}</h1>
-        <p className="text-body text-muted"><span className="mobile-home-date">{dateLabel}</span><time className="desktop-home-date" dateTime={scenario ? undefined : today}>{desktopDateLabel}</time></p>
-        <div className="home-summary"><HomeStatusSummary items={items} /></div>
-        <section aria-label="관리 일정" className="home-schedule responsive-card-grid flex flex-col gap-4">
-          {scheduledItems.map(item => <HomeItem key={item.id} item={item} preview={Boolean(scenario)} />)}
-        </section>
-        {unsetItems.length > 0 && <section aria-labelledby="home-unset-title" className="home-unset flex flex-col gap-4">
-          <h2 id="home-unset-title" className="text-label font-bold">아직 일정이 없는 항목</h2>
-          {unsetItems.map(item => <HomeItem key={item.id} item={item} preview={Boolean(scenario)} unset />)}
-        </section>}
-        <Link to="/items" className="home-all-action flex min-h-12 items-center justify-center gap-1.5 rounded-card border border-line bg-canvas px-4 text-label font-semibold">전체 관리 대상 보기<span className="desktop-home-icon desktop-all-slot"><img src={desktopArrow} alt="" className="[transform:scaleY(-1)]" /></span></Link>
-      </section>
-    )
-  }
-
   return (
     <section className="home-dashboard">
       <header className="home-header flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[11.5px] font-medium text-subtle"><span className="mobile-home-date">{dateLabel}</span><time className="desktop-home-date" dateTime={scenario ? undefined : today}>{desktopDateLabel}</time></p>
-          <h1 className="mt-1.5 font-heading text-2xl leading-[33px] font-bold tracking-[-0.6px]">오늘도 우리 집,<br />잘 돌보고 있어요</h1>
-          <p className="mt-1.5 text-[12.5px] text-subtle">{scenario ? '급하게 챙길 항목은 없어요' : '아직 관리 일정을 계산할 수 없어요'}</p>
+          <h1 className="mt-1.5 font-heading text-2xl leading-[33px] font-bold tracking-[-0.6px]">{hasSchedule ? (items.some(item => ['overdue', 'today'].includes(item.status)) ? '오늘 챙길 관리가 있어요' : '다가오는 관리를 확인해요') : <>우리 집 관리,<br />일정을 설정해요</>}</h1>
+          <p className="mt-1.5 text-[12.5px] text-subtle">{hasSchedule ? '관리 상태와 다음 관리일을 확인해 보세요' : '주기를 설정하면 다음 관리일을 알려드려요'}</p>
         </div>
         <Link to="/items/new" aria-label="관리 대상 추가" className="home-add mt-1 flex h-[26px] w-10 shrink-0 items-center justify-center rounded-full border border-line hover:bg-soft">
           <img src={addIcon} alt="" className="mobile-home-icon [transform:scaleY(-1)]" /><img src={desktopAdd} alt="" className="desktop-home-icon [transform:scaleY(-1)]" />
         </Link>
       </header>
       <div className="home-summary mt-5"><HomeStatusSummary items={items} /></div>
-      <section aria-labelledby="home-notice-title" className="home-notice mt-7 flex items-start gap-3 rounded-card border border-summary-foreground bg-soft p-[17px]">
+      {hasSchedule ? <section aria-label="관리 일정" className="home-schedule responsive-card-grid mt-7 flex flex-col gap-4">
+        {scheduledItems.map(item => <HomeItem key={item.id} item={item} preview={Boolean(scenario)} />)}
+      </section> : <section aria-labelledby="home-notice-title" className="home-notice mt-7 flex items-start gap-3 rounded-card border border-summary-foreground bg-soft p-[17px]">
         <span aria-hidden="true" className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-input bg-primary"><img src={leafIcon} alt="" className="mobile-home-icon [transform:scaleY(-1)]" /><img src={desktopLeaf} alt="" className="desktop-home-icon [transform:scaleY(-1)]" /></span>
         <div className="min-w-0">
           <h2 id="home-notice-title" className="text-body font-semibold text-summary-deep">관리 일정을 확인하려면</h2>
           <p className="mt-1 text-[11.5px] leading-[18.688px] text-summary">관리 주기를 저장하면 오늘부터 다음 관리일을 계산해요. 이후 관리 기록을 남기면 일정에 반영돼요.</p>
         </div>
-      </section>
-      {!scenario && unsetItems.length > 0 && <section aria-labelledby="home-default-unset-title" className="home-unset mt-6 flex flex-col gap-4">
+      </section>}
+      {unsetItems.length > 0 && <section aria-labelledby="home-default-unset-title" className="home-unset mt-6 flex flex-col gap-4">
         <h2 id="home-default-unset-title" className="text-label font-bold">아직 일정이 없는 항목</h2>
-        {unsetItems.map(item => <HomeItem key={item.id} item={item} unset />)}
+        {unsetItems.map(item => <HomeItem key={item.id} item={item} preview={Boolean(scenario)} unset />)}
       </section>}
       <Link to="/items" className="home-all-action mt-7 flex items-center justify-center gap-1.5 rounded-card border border-line px-[17px] py-px text-[15px] leading-[19.2px] font-semibold hover:bg-soft">
         전체 관리 대상 보기<img src={allArrow} alt="" className="mobile-home-icon shrink-0 [transform:scaleY(-1)]" /><span className="desktop-home-icon desktop-all-slot"><img src={desktopArrow} alt="" className="[transform:scaleY(-1)]" /></span>

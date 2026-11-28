@@ -175,3 +175,17 @@ test('주기 저장일은 수정 당일로 저장하고 주기 해제 시 지우
   const cleared = updateItemData(updated, 'item-test', { ...values, interval: '' }).data
   assert.equal(cleared.items[0].scheduleStartDate, null)
 })
+
+
+test('일반 정보만 수정하면 기준일과 지연 상태를 유지하며 주기를 바꾸면 당일부터 계산한다', () => {
+  const data = addItemData(emptyAppData, values, undefined, options).data
+  const input = { ...values, name: '이름 수정', memo: '메모 수정' }
+  const unchanged = updateItemData(data, 'item-test', input, undefined, { today: '2026-12-01' }).data
+  assert.equal(unchanged.items[0].scheduleStartDate, '2026-11-08')
+  const changed = updateItemData(unchanged, 'item-test', { ...input, interval: '1' }, undefined, { today: '2026-12-01' }).data
+  assert.equal(changed.items[0].scheduleStartDate, '2026-12-01')
+  const legacy = dataWithRecords()
+  delete legacy.items[0].scheduleStartDate
+  const preserved = updateItemData(legacy, 'item-test', input, undefined, { today: '2026-12-01' }).data
+  assert.equal(preserved.items[0].scheduleStartDate, undefined)
+})

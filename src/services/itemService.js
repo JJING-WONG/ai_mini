@@ -41,7 +41,11 @@ export function updateItemData(data, itemId, values, newSpace, { today = getLoca
   const fields = itemFields(values)
   // 수정 화면은 원래 템플릿 연결을 유지하거나 명시적으로 해제할 수 있습니다.
   if (fields.templateId !== null && fields.templateId !== original.templateId) throw new Error('기본 항목 연결을 임의로 변경할 수 없어요.')
-  const item = { ...original, ...fields, scheduleStartDate: fields.intervalDays === null ? null : today }
+  const intervalChanged = original.intervalDays !== fields.intervalDays
+  const needsStartDate = !original.scheduleStartDate && !data.histories.some(record => record.itemId === itemId)
+  const scheduleStartDate = fields.intervalDays === null ? null
+    : intervalChanged || needsStartDate ? today : original.scheduleStartDate
+  const item = { ...original, ...fields, ...(scheduleStartDate !== undefined ? { scheduleStartDate } : {}) }
   const next = { ...data, spaces: withSpace(data, fields.spaceId, newSpace), items: data.items.map(current => current.id === itemId ? item : current) }
   if (!validateResource('items', next.items)) throw new Error('항목 정보나 이미지를 확인해 주세요.')
   return { data: next, itemId }

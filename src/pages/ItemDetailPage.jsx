@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { defaultItems } from '../data/defaultItems.js'
 import Card from '../components/ui/Card.jsx'
 import StatusBadge from '../components/ui/StatusBadge.jsx'
-import { useDataViews } from '../contexts/useDataViews.js'
+import { formatManagedDate, useDataViews } from '../contexts/useDataViews.js'
 import ItemHistoryList from '../features/items/components/ItemHistoryList.jsx'
 import kitchenIcon from '../assets/icons/detail-kitchen.svg'
 import infoIcon from '../assets/icons/detail-info.svg'
@@ -63,8 +63,10 @@ export default function ItemDetailPage() {
         <dl className="mt-4 divide-y divide-divider border-t border-divider">
           <InfoRow label="관리 주기" value={item.intervalLabel} muted={item.intervalLabel === '미설정'} />
           <InfoRow label="마지막 관리일" value={item.lastManagedLabel} muted={item.lastManagedLabel === '아직 없음'} />
+          {item.scheduleStartDate && <InfoRow label="주기 설정 기준일" value={formatManagedDate(item.scheduleStartDate)} />}
           <InfoRow label="다음 관리일" value={item.nextManagedLabel} muted={item.status === 'unset'} />
         </dl>
+        {item.scheduleStartDate && item.nextDueDate && <p className="mt-2 text-caption text-muted">주기 설정 기준일과 마지막 관리일 중 더 최근 날짜에 관리 주기를 더해 계산해요.</p>}
         {item.scheduleError && <p role="alert" className="mt-3 text-caption text-danger">{item.scheduleError}</p>}
         {item.status === 'unset' && !item.scheduleError && <div className="mt-1.5 rounded-card bg-detail-soft px-3.5 py-3 text-[11.5px] leading-[18.688px] text-muted">
           <p>관리 주기를 저장하면 오늘을 기준으로 다음 관리일을 계산해요.</p>

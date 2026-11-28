@@ -80,7 +80,8 @@ export default function RecordForm({ item, initial, record, editing = false, pre
       </>}
         <aside className="mt-4 rounded-card bg-soft px-3.5 py-3 text-caption leading-[19.5px] text-summary-deep">
           <h3 className="text-[11px] font-semibold text-summary">{editing ? '수정 후 예상 일정' : '기록하면 일정이 이렇게 바뀌어요'}</h3>
-          <p className="mt-1">{dateExample || (item.intervalLabel === '미설정' ? '관리 주기가 없어 다음 관리일을 계산할 수 없어요. 기록은 남길 수 있어요.' : '가장 최근의 관리일과 관리 주기를 기준으로 다음 관리일이 정해져요.')}</p>
+          {item.scheduleStartDate && <p className="mt-1">주기 설정 기준일은 {formatManagedDate(item.scheduleStartDate)}이에요. 이 날짜보다 과거인 기록은 저장되지만 다음 관리일은 기준일보다 앞당겨지지 않아요.</p>}
+          <p className="mt-1">{dateExample || (item.intervalLabel === '미설정' ? '관리 주기가 없어 다음 관리일을 계산할 수 없어요. 기록은 남길 수 있어요.' : '주기 설정 기준일과 마지막 관리일 중 더 최근 날짜에 관리 주기를 더해요.')}</p>
         </aside>
     </section>
 
@@ -94,7 +95,7 @@ export default function RecordForm({ item, initial, record, editing = false, pre
       <img src={deleteIcon} alt="" className="[transform:scaleY(-1)]" />기록 삭제
     </button>}
     {editing && <ConfirmDialog open={deleteOpen} title="이 기록을 삭제할까요?" subtitle={`${item.name} · ${record.managedAtLabel}`} confirmLabel="기록 삭제" onCancel={() => setDeleteOpen(false)} onConfirm={confirmDelete}>
-      {afterDelete ? `이 기록을 삭제하면 ${afterDelete.lastManagedDate ? `마지막 관리일은 ${formatManagedDate(afterDelete.lastManagedDate)}` : '남은 기록이 없어 마지막 관리일은 미설정'}이에요. ${afterDelete.nextDueDate ? `다음 관리일은 ${formatManagedDate(afterDelete.nextDueDate)}이에요.` : '다음 관리일은 미설정이 돼요.'} 삭제 후에는 되돌릴 수 없어요.` : '이 기록을 삭제하면 남은 기록의 최근 관리일로 다음 관리일을 다시 계산해요. 모든 기록이 없어지면 일정은 미설정이 돼요.'}
+      {afterDelete ? `이 기록을 삭제하면 ${afterDelete.lastManagedDate ? `마지막 관리일은 ${formatManagedDate(afterDelete.lastManagedDate)}` : '남은 기록이 없어 마지막 관리일은 미설정'}이에요. ${afterDelete.nextDueDate ? `다음 관리일은 ${formatManagedDate(afterDelete.nextDueDate)}이에요.` : '다음 관리일은 미설정이 돼요.'} 삭제 후에는 되돌릴 수 없어요.` : '이 기록을 삭제하면 남은 기록의 최근 관리일로 다음 관리일을 다시 계산해요. 기록이 모두 없어도 주기 설정 기준일과 주기가 있으면 일정을 계산해요.'}
     </ConfirmDialog>}
     {operationError && <p role="alert" className="text-body text-danger">{operationError}</p>}
     <p role="status" aria-live="polite" className="text-caption text-primary">{notice}</p>
