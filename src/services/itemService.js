@@ -1,3 +1,4 @@
+import { getLocalToday } from '../utils/date.js'
 import { defaultSpaces } from '../data/defaultSpaces.js'
 import { defaultItems } from '../data/defaultItems.js'
 import { validateResource } from '../repositories/dataValidation.js'
@@ -28,19 +29,19 @@ function withSpace(data, spaceId, newSpace) {
 
 export function addItemData(data, values, newSpace, { id = () => crypto.randomUUID(), now = () => new Date().toISOString() } = {}) {
   const fields = itemFields(values)
-  const item = { id: `item-${id()}`, ...fields, createdAt: now() }
+  const item = { id: `item-${id()}`, ...fields, scheduleStartDate: fields.intervalDays === null ? null : getLocalToday(new Date(now())), createdAt: now() }
   const next = { ...data, spaces: withSpace(data, fields.spaceId, newSpace), items: [...data.items, item] }
   if (!validateResource('items', next.items)) throw new Error('항목 정보나 이미지를 확인해 주세요.')
   return { data: next, itemId: item.id }
 }
 
-export function updateItemData(data, itemId, values, newSpace) {
+export function updateItemData(data, itemId, values, newSpace, { today = getLocalToday() } = {}) {
   const original = data.items.find(item => item.id === itemId)
   if (!original) throw new Error('수정할 관리 대상을 찾을 수 없어요.')
   const fields = itemFields(values)
   // 수정 화면은 원래 템플릿 연결을 유지하거나 명시적으로 해제할 수 있습니다.
   if (fields.templateId !== null && fields.templateId !== original.templateId) throw new Error('기본 항목 연결을 임의로 변경할 수 없어요.')
-  const item = { ...original, ...fields }
+  const item = { ...original, ...fields, scheduleStartDate: fields.intervalDays === null ? null : today }
   const next = { ...data, spaces: withSpace(data, fields.spaceId, newSpace), items: data.items.map(current => current.id === itemId ? item : current) }
   if (!validateResource('items', next.items)) throw new Error('항목 정보나 이미지를 확인해 주세요.')
   return { data: next, itemId }

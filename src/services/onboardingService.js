@@ -66,7 +66,7 @@ export function buildOnboardingData(data, wizard, { id = () => crypto.randomUUID
   for (const selection of wizard.selectedItems.filter(item => wizard.selectedSpaceIds.includes(item.spaceId))) {
     const itemId = `item-${id()}`
     items.push({ id: itemId, templateId: selection.templateId, spaceId: selection.spaceId, name: selection.name.trim(),
-      intervalDays: selection.interval === '' ? null : Number(selection.interval), modelName: '', specification: '', image: null, memo: '', createdAt })
+      intervalDays: selection.interval === '' ? null : Number(selection.interval), scheduleStartDate: selection.interval === '' || (!selection.unknownDate && selection.managedAt) ? null : today, modelName: '', specification: '', image: null, memo: '', createdAt })
     if (!selection.unknownDate && selection.managedAt) histories.push({ id: `history-${id()}`, itemId, managedAt: selection.managedAt, type: 'initial', productUsed: '', memo: '', createdAt })
   }
   return { spaces, items, histories, onboarding: { completed: true, currentStep: 'cycles', selectedSpaceIds: selectedSpaces.map(space => space.id), draft: {} } }

@@ -67,7 +67,7 @@ export default function ItemDetailPage() {
         </dl>
         {item.scheduleError && <p role="alert" className="mt-3 text-caption text-danger">{item.scheduleError}</p>}
         {item.status === 'unset' && !item.scheduleError && <div className="mt-1.5 rounded-card bg-detail-soft px-3.5 py-3 text-[11.5px] leading-[18.688px] text-muted">
-          <p>주기 또는 마지막 관리일이 없어 다음 관리일을 만들지 않았어요.</p>
+          <p>관리 주기를 저장하면 오늘을 기준으로 다음 관리일을 계산해요.</p>
           <Link to={`/items/${item.id}/edit`} className="mt-1.5 inline-block font-semibold text-primary underline">주기 설정하기</Link>
         </div>}
       </section>

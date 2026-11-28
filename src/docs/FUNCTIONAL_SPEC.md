@@ -399,7 +399,7 @@ lastManagedDate = MAX(History.managedAt)
 ### 계산 규칙
 
 ```text
-nextDueDate = lastManagedDate + intervalDays
+nextDueDate = max(lastManagedDate, scheduleStartDate) + intervalDays
 ```
 
 ### 예시
@@ -412,7 +412,7 @@ nextDueDate = lastManagedDate + intervalDays
 
 ### 조건
 
-- 마지막 관리일이 없으면 null이다.
+- 마지막 관리일이 없으면 주기 저장일(scheduleStartDate)을 기준으로 계산한다. 두 기준일이 모두 없으면 null이다.
 - 관리 주기가 없으면 null이다.
 - 날짜는 YYYY-MM-DD 형식으로 계산한다.
 - 사용자 로컬 날짜를 기준으로 처리한다.
@@ -598,7 +598,7 @@ nextDueDate = lastManagedDate + intervalDays
 
 - 최신 기록이 삭제되면 남은 기록 중 가장 최근 날짜를 사용한다.
 - 모든 기록이 삭제되면 마지막 관리일은 null이 된다.
-- 마지막 관리일이 null이면 다음 관리일도 null이 된다.
+- 마지막 관리일이 null이면 주기 저장일을 기준으로 다음 관리일을 계산한다. 기준일과 기록이 모두 없거나 주기가 없으면 미설정이다.
 - 다른 관리 항목의 기록은 영향을 받지 않는다.
 
 ---
@@ -724,7 +724,7 @@ nextDueDate = lastManagedDate + intervalDays
 
 **조건:** 관리 주기는 있으나 History가 없다.
 
-**예상 결과:** 다음 관리일은 미설정이다.
+**예상 결과:** 주기가 있으면 설정 완료일을 기준으로 다음 관리일을 계산한다.
 
 ## T08. 관리 완료 기록
 
@@ -754,7 +754,7 @@ nextDueDate = lastManagedDate + intervalDays
 
 **조건:** 특정 Item의 모든 History를 삭제한다.
 
-**예상 결과:** 마지막 관리일과 다음 관리일이 미설정이 된다.
+**예상 결과:** 마지막 관리일은 미설정이며, 주기 저장일과 주기가 있으면 다음 관리일은 해당 기준으로 계산한다.
 
 ## T13. 관리 대상 삭제
 

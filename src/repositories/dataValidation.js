@@ -18,6 +18,7 @@ const validators = {
     && (value.intervalDays === null || (Number.isSafeInteger(value.intervalDays) && value.intervalDays > 0))
     && ['modelName', 'specification', 'memo'].every(key => text(value[key]))
     && (value.image === null || (text(value.image) && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value.image)))
+    && (value.scheduleStartDate === undefined || value.scheduleStartDate === null || isCalendarDate(value.scheduleStartDate))
     && timestamp(value.createdAt)
     && !['lastManagedDate', 'lastManagedAt', 'nextDueDate', 'status'].some(key => Object.hasOwn(value, key)),
   histories: value => object(value) && named(value.id) && named(value.itemId) && isCalendarDate(value.managedAt)

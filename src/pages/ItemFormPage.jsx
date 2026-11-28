@@ -128,6 +128,7 @@ function ItemForm({ initial, itemId, editing, preview }) {
         <TextField name="name" error={errors.name} label="관리 항목 이름" required placeholder="예: 세탁조 세척" value={values.name} onChange={event => update('name', event.target.value)} />
         <TextField name="interval" error={errors.interval} label="관리 주기 (선택)" type="number" min="1" step="1" inputMode="numeric" suffix="일" placeholder="예: 30" value={values.interval} onChange={event => update('interval', event.target.value)}
           hint={editing && selectedTemplate?.recommendedIntervalDays ? `기본 권장 주기는 ${selectedTemplate.recommendedIntervalDays}일이에요. 내 생활에 맞게 바꿔도 괜찮아요.` : '비워두면 주기 미설정으로 등록되고, 나중에 설정할 수 있어요.'} />
+        <p className="text-caption text-muted">주기를 입력해 저장하면 저장한 날부터 일정이 다시 시작돼요. 이후 관리 기록은 일정에 반영돼요.</p>
         {selectedTemplate && <div className="rounded-input bg-soft px-3 py-2 text-caption text-primary">
           <p className="font-medium">{selectedTemplate.intervalSourceType === 'official' ? '공식 안내 기반' : selectedTemplate.intervalSourceType === 'suggested' ? '서비스 참고값' : '공통 권장 주기 없음'}</p>
           <p className="mt-1">{selectedTemplate.intervalNote}</p>

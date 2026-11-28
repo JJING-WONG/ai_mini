@@ -164,3 +164,14 @@ test('항목 저장 중 앱 종료 시 공통 복구 키로 이전 값을 복원
   recoverPendingTransactions(() => store)
   assert.equal(store.data.size, 0)
 })
+
+
+test('주기 저장일은 수정 당일로 저장하고 주기 해제 시 지우며 기록은 만들지 않는다', () => {
+  const data = addItemData(emptyAppData, values, undefined, options).data
+  assert.equal(data.items[0].scheduleStartDate, '2026-11-08')
+  const updated = updateItemData(data, 'item-test', { ...values, interval: '1' }, undefined, { today: '2026-11-10' }).data
+  assert.equal(updated.items[0].scheduleStartDate, '2026-11-10')
+  assert.deepEqual(updated.histories, [])
+  const cleared = updateItemData(updated, 'item-test', { ...values, interval: '' }).data
+  assert.equal(cleared.items[0].scheduleStartDate, null)
+})

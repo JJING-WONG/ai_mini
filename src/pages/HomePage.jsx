@@ -14,10 +14,10 @@ import allArrow from '../assets/icons/home-all-arrow.svg'
 function HomeItem({ item, unset = false, preview = false }) {
   const spaceName = item.spaceName || defaultSpaces.find(space => space.id === item.spaceId)?.name
   const query = preview ? '?preview=scheduled' : ''
-  const recordAction = !unset || (item.intervalDays != null && !item.lastManagedDate)
+  const recordAction = !unset
   const unsetMessage = item.intervalDays == null
-    ? '관리 주기를 설정해 주세요. 다음 관리일 계산에는 마지막 관리일도 필요해요.'
-    : '주기는 설정되어 있어요. 첫 관리 완료 기록을 남기면 다음 관리일을 계산해요.'
+    ? '관리 주기를 설정하면 저장한 날짜부터 다음 관리일을 계산해요.'
+    : '관리 주기를 다시 저장하면 오늘부터 다음 관리일을 계산해요.'
   return (
     <ItemCard title={<Link to={`/items/${item.id}${query}`} className="rounded-sm hover:underline">{item.name}</Link>} status={item.status} statusDetail={item.statusDetail || item.detail}
       action={<Link to={recordAction ? `/items/${item.id}/record${query}` : `/items/${item.id}/edit`} className="text-label font-bold text-primary hover:underline">{recordAction ? '관리 완료 기록하기 →' : '주기 설정하러 가기 →'}</Link>}>
@@ -89,7 +89,7 @@ export default function HomePage() {
         <span aria-hidden="true" className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-input bg-primary"><img src={leafIcon} alt="" className="mobile-home-icon [transform:scaleY(-1)]" /><img src={desktopLeaf} alt="" className="desktop-home-icon [transform:scaleY(-1)]" /></span>
         <div className="min-w-0">
           <h2 id="home-notice-title" className="text-body font-semibold text-summary-deep">관리 일정을 확인하려면</h2>
-          <p className="mt-1 text-[11.5px] leading-[18.688px] text-summary">관리 주기와 마지막 관리일이 모두 필요해요. 기록이 없다면 관리 완료 기록을 남겨 주세요.</p>
+          <p className="mt-1 text-[11.5px] leading-[18.688px] text-summary">관리 주기를 저장하면 오늘부터 다음 관리일을 계산해요. 이후 관리 기록을 남기면 일정에 반영돼요.</p>
         </div>
       </section>
       {!scenario && unsetItems.length > 0 && <section aria-labelledby="home-default-unset-title" className="home-unset mt-6 flex flex-col gap-4">

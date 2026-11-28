@@ -32,23 +32,25 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('화면·Context·Repository·라우터 통합', () => {
-  test('1일 주기라도 기록이 없으면 미설정 안내, 첫 기록 저장 후 홈 일정 계산', async () => {
-    const data = seed()
-    localStorage.setItem('homeguide:items', JSON.stringify([{ ...data.items[0], intervalDays: 1 }]))
+  test('기록 없이 1일 주기를 저장하면 당일부터 계산하고 재마운트 후에도 유지한다', async () => {
+    seed()
     localStorage.setItem('homeguide:histories', '[]')
     const user = userEvent.setup()
-    start('/home')
-    expect(await screen.findByText('주기는 설정되어 있어요. 첫 관리 완료 기록을 남기면 다음 관리일을 계산해요.')).toBeTruthy()
-    expect(screen.getByText('미설정')).toBeTruthy()
-    await user.click(screen.getByRole('link', { name: '관리 완료 기록하기 →' }))
-    fireEvent.change(screen.getByLabelText(/관리 날짜/, { selector: 'input' }), { target: { value: '2026-11-08' } })
-    await user.click(screen.getByRole('button', { name: '기록 저장' }))
+    const view = start('/items/item-test/edit')
+    const input = await screen.findByLabelText('관리 주기 (선택)')
+    await user.clear(input)
+    await user.type(input, '1')
+    await user.click(screen.getByRole('button', { name: '수정 내용 저장' }))
     await waitFor(() => expect(window.location.pathname).toBe('/items/item-test'))
+    expect(stored('items')[0].scheduleStartDate).toBe('2026-11-08')
+    expect(stored('histories')).toEqual([])
     await user.click(within(screen.getByRole('navigation', { name: '주요 메뉴' })).getByRole('link', { name: '홈' }))
     expect((await screen.findByRole('region', { name: '관리 상태 요약' })).textContent).toContain('임박 1')
     expect(screen.getByText(/다음 관리일 2026년 11월 9일/)).toBeTruthy()
-    expect(stored('items')[0].intervalDays).toBe(1)
-    expect(stored('histories')[0].managedAt).toBe('2026-11-08')
+    view.unmount()
+    vi.setSystemTime(new Date(2026, 10, 9, 12))
+    start('/home')
+    expect((await screen.findByRole('region', { name: '관리 상태 요약' })).textContent).toContain('오늘 1')
   })
 
   test('온보딩 초안 재마운트 복원 → 완료 → 기록 작성·수정·삭제 → 항목 삭제', async () => {

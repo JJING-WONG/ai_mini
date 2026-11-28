@@ -44,6 +44,14 @@ describe('달력 날짜', () => {
 })
 
 describe('마지막 관리일·다음 관리일·상태', () => {
+  test('저장 기준일로 기록 없이 계산하고 이후 날짜에 따라 상태가 바뀐다', () => {
+    const configured = { ...item, intervalDays: 1, scheduleStartDate: '2026-11-08' }
+    expect(['2026-11-08', '2026-11-09', '2026-11-10'].map(today => calculateMaintenance(configured, [], today).status)).toEqual(['upcoming', 'today', 'overdue'])
+    expect(calculateMaintenance(configured, [], '2026-11-08').lastManagedDate).toBe(null)
+    expect(calculateMaintenance(configured, [record('2026-11-10')], '2026-11-10').nextDueDate).toBe('2026-11-11')
+    expect(calculateMaintenance(configured, [record('2026-11-01')], '2026-11-08').nextDueDate).toBe('2026-11-09')
+    expect(calculateMaintenance({ ...configured, intervalDays: null }, [], '2026-11-08').status).toBe('unset')
+  })
   test('기록 순서와 유형에 무관하게 해당 항목의 최신 관리일을 사용한다', () => {
     const histories = [record('2026-10-01', { type: 'completed' }), record('2099-01-01', { itemId: 'other' }), record('2026-10-26', { type: 'initial' }), record('2026-10-15'), record('broken')]
     const original = JSON.stringify(histories)
