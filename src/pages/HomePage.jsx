@@ -15,10 +15,13 @@ function HomeItem({ item, unset = false, preview = false }) {
   const spaceName = item.spaceName || defaultSpaces.find(space => space.id === item.spaceId)?.name
   const query = preview ? '?preview=scheduled' : ''
   const recordAction = !unset || (item.intervalDays != null && !item.lastManagedDate)
+  const unsetMessage = item.intervalDays == null
+    ? '관리 주기를 설정해 주세요. 다음 관리일 계산에는 마지막 관리일도 필요해요.'
+    : '주기는 설정되어 있어요. 첫 관리 완료 기록을 남기면 다음 관리일을 계산해요.'
   return (
     <ItemCard title={<Link to={`/items/${item.id}${query}`} className="rounded-sm hover:underline">{item.name}</Link>} status={item.status} statusDetail={item.statusDetail || item.detail}
       action={<Link to={recordAction ? `/items/${item.id}/record${query}` : `/items/${item.id}/edit`} className="text-label font-bold text-primary hover:underline">{recordAction ? '관리 완료 기록하기 →' : '주기 설정하러 가기 →'}</Link>}>
-      {item.scheduleError || (unset ? '주기 또는 마지막 관리일을 설정해 주세요.' : `${spaceName} · 다음 관리일 ${item.nextManagedLabel || item.nextDateLabel}`)}
+      {item.scheduleError || (unset ? unsetMessage : `${spaceName} · 다음 관리일 ${item.nextManagedLabel || item.nextDateLabel}`)}
     </ItemCard>
   )
 }
@@ -75,7 +78,7 @@ export default function HomePage() {
         <div className="min-w-0">
           <p className="text-[11.5px] font-medium text-subtle"><span className="mobile-home-date">{dateLabel}</span><time className="desktop-home-date" dateTime={scenario ? undefined : today}>{desktopDateLabel}</time></p>
           <h1 className="mt-1.5 font-heading text-2xl leading-[33px] font-bold tracking-[-0.6px]">오늘도 우리 집,<br />잘 돌보고 있어요</h1>
-          <p className="mt-1.5 text-[12.5px] text-subtle">급하게 챙길 항목은 없어요</p>
+          <p className="mt-1.5 text-[12.5px] text-subtle">{scenario ? '급하게 챙길 항목은 없어요' : '아직 관리 일정을 계산할 수 없어요'}</p>
         </div>
         <Link to="/items/new" aria-label="관리 대상 추가" className="home-add mt-1 flex h-[26px] w-10 shrink-0 items-center justify-center rounded-full border border-line hover:bg-soft">
           <img src={addIcon} alt="" className="mobile-home-icon [transform:scaleY(-1)]" /><img src={desktopAdd} alt="" className="desktop-home-icon [transform:scaleY(-1)]" />
@@ -85,8 +88,8 @@ export default function HomePage() {
       <section aria-labelledby="home-notice-title" className="home-notice mt-7 flex items-start gap-3 rounded-card border border-summary-foreground bg-soft p-[17px]">
         <span aria-hidden="true" className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-input bg-primary"><img src={leafIcon} alt="" className="mobile-home-icon [transform:scaleY(-1)]" /><img src={desktopLeaf} alt="" className="desktop-home-icon [transform:scaleY(-1)]" /></span>
         <div className="min-w-0">
-          <h2 id="home-notice-title" className="text-body font-semibold text-summary-deep">오늘은 급한 관리가 없어요</h2>
-          <p className="mt-1 text-[11.5px] leading-[18.688px] text-summary">등록된 항목의 주기를 설정하면 다음 관리일을 알려드릴게요.</p>
+          <h2 id="home-notice-title" className="text-body font-semibold text-summary-deep">관리 일정을 확인하려면</h2>
+          <p className="mt-1 text-[11.5px] leading-[18.688px] text-summary">관리 주기와 마지막 관리일이 모두 필요해요. 기록이 없다면 관리 완료 기록을 남겨 주세요.</p>
         </div>
       </section>
       {!scenario && unsetItems.length > 0 && <section aria-labelledby="home-default-unset-title" className="home-unset mt-6 flex flex-col gap-4">
