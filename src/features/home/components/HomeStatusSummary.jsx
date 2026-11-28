@@ -11,14 +11,10 @@ const categories = [
   { status: 'scheduled', label: '예정' },
 ]
 
-export default function HomeStatusSummary({ items, compact = false }) {
+export default function HomeStatusSummary({ items }) {
   // 이미 지정된 표시 상태의 개수만 집계합니다. 일정 판별 로직은 포함하지 않습니다.
   const counts = categories.map(category => ({ ...category, count: items.filter(item => item.status === category.status).length }))
   const unsetCount = items.filter(item => item.status === 'unset').length
-
-  if (compact) {
-    return <section aria-label="관리 상태 요약" className="rounded-card bg-soft p-4 text-body text-primary">{counts.map(({ label, count }) => `${label} ${count}`).join('  ·  ')}</section>
-  }
 
   return (
     <section aria-labelledby="home-summary-title" className="status-summary rounded-3xl bg-summary p-4 text-summary-foreground">

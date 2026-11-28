@@ -45,12 +45,16 @@ describe('화면·Context·Repository·라우터 통합', () => {
     expect(stored('items')[0].scheduleStartDate).toBe('2026-11-08')
     expect(stored('histories')).toEqual([])
     await user.click(within(screen.getByRole('navigation', { name: '주요 메뉴' })).getByRole('link', { name: '홈' }))
-    expect((await screen.findByRole('region', { name: '관리 상태 요약' })).textContent).toContain('임박 1')
+    const summary = await screen.findByRole('region', { name: '관리 상태 요약' })
+    expect(summary.classList.contains('bg-summary')).toBe(true)
+    expect(within(summary).getByText('임박').parentElement.querySelector('dd').textContent).toBe('1')
     expect(screen.getByText(/다음 관리일 2026년 11월 9일/)).toBeTruthy()
     view.unmount()
     vi.setSystemTime(new Date(2026, 10, 9, 12))
     start('/home')
-    expect((await screen.findByRole('region', { name: '관리 상태 요약' })).textContent).toContain('오늘 1')
+    const restoredSummary = await screen.findByRole('region', { name: '관리 상태 요약' })
+    expect(restoredSummary.classList.contains('bg-summary')).toBe(true)
+    expect(within(restoredSummary).getByText('오늘').parentElement.querySelector('dd').textContent).toBe('1')
   })
 
   test('온보딩 초안 재마운트 복원 → 완료 → 기록 작성·수정·삭제 → 항목 삭제', async () => {

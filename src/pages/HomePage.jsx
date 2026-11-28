@@ -59,7 +59,7 @@ export default function HomePage() {
         <p className="text-caption text-primary">자취방 설명서</p>
         <h1 className="font-heading text-title font-bold">{items.some(item => ['overdue', 'today'].includes(item.status)) ? '오늘 챙길 관리가 있어요' : '다가오는 관리를 확인해요'}</h1>
         <p className="text-body text-muted"><span className="mobile-home-date">{dateLabel}</span><time className="desktop-home-date" dateTime={scenario ? undefined : today}>{desktopDateLabel}</time></p>
-        <div className="home-summary"><HomeStatusSummary items={items} compact /></div>
+        <div className="home-summary"><HomeStatusSummary items={items} /></div>
         <section aria-label="관리 일정" className="home-schedule responsive-card-grid flex flex-col gap-4">
           {scheduledItems.map(item => <HomeItem key={item.id} item={item} preview={Boolean(scenario)} />)}
         </section>
